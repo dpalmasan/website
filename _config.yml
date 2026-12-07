@@ -38,6 +38,20 @@ plugins:
   - jekyll-remote-theme
   - jekyll-target-blank
 
+# MathJax is loaded from _includes/head.html. Stop jekyll-spaceship from
+# injecting its own copy (and the compromised polyfill.io script), and keep
+# the config it still injects in sync with head.html.
+jekyll-spaceship:
+  mathjax-processor:
+    src: []
+    config:
+      tex:
+        inlineMath: [['$', '$'], ['\(', '\)']]
+        displayMath: [['$$', '$$'], ['\[', '\]']]
+        processEscapes: true
+      options:
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+
 port: 4002
 # Exclude from processing.
 # The following items will not be processed, by default.
